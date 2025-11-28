@@ -1,0 +1,7 @@
+node_modules/
+.env
+.interactive_cache.json
+docs/*.json
+*.log
+/.vscode/
+/.DS_Store

@@ -1,0 +1,36 @@
+{
+  "name": "llm",
+  "version": "1.0.0",
+  "description": "This repository kickstarts a six-week initiative to analyze private codebases with a fully local Large Language Model (LLM) served through Ollama. The Week 1 deliverable is a runnable Node.js client with automated prompts that exercise the Ollama HTTP API, plus documentation that explains the problem space, installation steps, and test strategy. Everything runs on the developer workstation—no external services or data egress.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node src/tests.js",
+    "test:cpu": "cross-env OLLAMA_NUM_GPU=0 node src/tests.js",
+    "test:gpu": "cross-env OLLAMA_NUM_GPU=1 node src/tests.js",
+    "bench": "node src/tests.js",
+    "bench:cpu": "cross-env OLLAMA_NUM_GPU=0 node src/tests.js",
+    "ask": "node src/ask.js",
+    "ask:cpu": "cross-env OLLAMA_NUM_GPU=0 node src/ask.js",
+    "quick": "cross-env OLLAMA_NUM_PREDICT=128 node src/ask.js",
+    "quick:cpu": "cross-env OLLAMA_NUM_GPU=0 OLLAMA_NUM_PREDICT=128 node src/ask.js",
+    "ask:all": "node src/askAll.js",
+    "askall:cpu": "cross-env OLLAMA_NUM_GPU=0 node src/askAll.js",
+    "choose": "node src/choose.js",
+    "choose:cpu": "cross-env OLLAMA_NUM_GPU=0 node src/choose.js"
+    ,"start": "node src/interactive.js",
+    "llm": "node src/interactive.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}
